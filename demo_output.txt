@@ -1,0 +1,45 @@
+STDOUT:\nNós do grafo: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I']
+
+Executando buscas de exemplo entre A e I...
+
+BFS caminho A->I: ['A', 'E', 'I']
+Distância BFS: 2.828
+
+DFS caminho A->I (primeiro encontrado): ['A', 'B', 'C', 'F', 'E', 'D', 'G', 'H', 'I']
+Distância DFS: 8.0
+
+A* caminho A->I: ['A', 'E', 'I']
+Distância A* (soma dos pesos): 2.828
+
+Imagem do grafo gerada em docs/grafo.png
+\n\nSTDERR:\nTraceback (most recent call last):
+  File "/mnt/data/SaborExpress-RotasIA/src/main.py", line 47, in <module>
+    main()
+  File "/mnt/data/SaborExpress-RotasIA/src/main.py", line 42, in main
+    kmeans, path = rodar_clustering(data_path='data/entregas.csv', save_to='docs/clusters.png')
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/SaborExpress-RotasIA/src/clustering.py", line 8, in rodar_clustering
+    data = pd.read_csv(data_path)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sandbox/.local/lib/python3.11/site-packages/pandas/util/_decorators.py", line 211, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sandbox/.local/lib/python3.11/site-packages/pandas/util/_decorators.py", line 331, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sandbox/.local/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 950, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sandbox/.local/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 605, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sandbox/.local/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 1442, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sandbox/.local/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 1735, in _make_engine
+    self.handles = get_handle(
+                   ^^^^^^^^^^^
+  File "/home/sandbox/.local/lib/python3.11/site-packages/pandas/io/common.py", line 856, in get_handle
+    handle = open(
+             ^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'data/entregas.csv'
